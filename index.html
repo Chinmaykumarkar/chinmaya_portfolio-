@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Chinmaya Kumar Kar | AI/ML Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0ddff2",
+                        "secondary": "#1152d4",
+                        "dark-bg": "#0a0c10",
+                        "light-bg": "#f8fafc",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        /* Smooth transitions for theme switching */
+        * { transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease; }
+        html { scroll-behavior: smooth; }
+
+        .glass-card {
+            @apply bg-white/80 dark:bg-slate-900/40 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-sm;
+        }
+
+        /* Active Navigation Indicator */
+        .nav-link.active {
+            @apply text-primary font-bold;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #0ddff2;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .terminal-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+
+<body class="bg-light-bg dark:bg-dark-bg font-body text-slate-800 dark:text-slate-200 antialiased overflow-x-hidden">
+
+<header class="sticky top-0 z-[100] w-full backdrop-blur-md border-b border-slate-200 dark:border-white/5 px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-2 group cursor-pointer" onclick="window.scrollTo(0,0)">
+            <div class="bg-primary p-1.5 rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-slate-900 font-bold text-[20px]">psychology</span>
+            </div>
+            <span class="font-display font-bold tracking-tight text-xl text-slate-900 dark:text-white">chinmaya.ai</span>
+        </div>
+        
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#hero" class="nav-link hover:text-primary transition-colors">Home</a>
+            <a href="#stack" class="nav-link hover:text-primary transition-colors">Stack</a>
+            <a href="#projects" class="nav-link hover:text-primary transition-colors">Projects</a>
+            <a href="#experience" class="nav-link hover:text-primary transition-colors">Experience</a>
+            <a href="#contact" class="nav-link hover:text-primary transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+            <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-white/10 transition-all">
+                <span class="material-symbols-outlined block dark:hidden text-slate-700">dark_mode</span>
+                <span class="material-symbols-outlined hidden dark:block text-primary">light_mode</span>
+            </button>
+            <button class="bg-slate-900 dark:bg-white text-white dark:text-black text-xs font-bold px-5 py-2.5 rounded-full hover:scale-105 transition-all">
+                Resume
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section id="hero" class="section relative min-h-[85vh] flex flex-col justify-center px-6 overflow-hidden pt-20">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] uppercase font-black tracking-widest mb-6">
+                    <span class="animate-pulse inline-flex h-2 w-2 rounded-full bg-primary"></span>
+                    AI/ML Engineer
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-extrabold leading-tight tracking-tighter mb-4 text-slate-900 dark:text-white">
+                    AI & Data <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Solutions Builder</span>
+                </h1>
+                <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 max-w-lg">
+                    Focusing on <span id="typewriter" class="text-slate-900 dark:text-white font-mono border-r-2 border-primary pr-1"></span>
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-primary text-slate-900 font-bold h-14 px-8 rounded-xl flex items-center justify-center gap-2 shadow-xl shadow-primary/20">
+                        View Work <span class="material-symbols-outlined">arrow_downward</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl border-primary/20">
+                <div class="flex gap-1.5 mb-4 border-b border-slate-200 dark:border-white/10 pb-4">
+                    <div class="size-3 rounded-full bg-red-500/50"></div>
+                    <div class="size-3 rounded-full bg-yellow-500/50"></div>
+                    <div class="size-3 rounded-full bg-green-500/50"></div>
+                </div>
+                <div class="font-mono text-sm space-y-3">
+                    <p class="text-primary">chinmaya@dev:~$ <span class="text-slate-900 dark:text-white">whoami</span></p>
+                    <p class="text-slate-500">> Chinmaya Kumar Kar</p>
+                    <p class="text-slate-500">> B.Tech CSE (AI & ML)</p>
+                    <p class="text-slate-500">> AI/ML Engineer</p>
+                    <p class="text-primary">chinmaya@dev:~$ <span class="text-slate-900 dark:text-white">status --active</span></p>
+                    <p class="text-slate-500">> Building ML models & analytics solutions</p>
+                    <p class="text-slate-500">> Exploring scalable AI systems</p>
+                    <p class="text-primary">chinmaya@dev:~$ <span class="terminal-cursor text-slate-900 dark:text-white"></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Stack Section -->
+    <section id="stack" class="section py-24 px-6 max-w-6xl mx-auto reveal">
+        <h2 class="text-sm font-black uppercase tracking-[0.3em] text-primary mb-12 text-center">Technical Expertise</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center hover:border-primary transition-all">
+                <span class="material-symbols-outlined text-4xl text-primary mb-2">code</span>
+                <span class="font-bold">Python</span>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center hover:border-primary">
+                <span class="material-symbols-outlined text-4xl text-primary mb-2">analytics</span>
+                <span class="font-bold">Scikit-Learn</span>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center hover:border-primary">
+                <span class="material-symbols-outlined text-4xl text-primary mb-2">database</span>
+                <span class="font-bold">SQL / NoSQL</span>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center hover:border-primary">
+                <span class="material-symbols-outlined text-4xl text-primary mb-2">neurology</span>
+                <span class="font-bold">TensorFlow</span>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center hover:border-primary">
+                <span class="material-symbols-outlined text-4xl text-primary mb-2">monitoring</span>
+                <span class="font-bold">Tableau/BI</span>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center hover:border-primary">
+                <span class="material-symbols-outlined text-4xl text-primary mb-2">hub</span>
+                <span class="font-bold">Pandas</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section py-24 px-6 max-w-6xl mx-auto reveal">
+        <div class="mb-12">
+            <h2 class="text-sm font-black uppercase tracking-[0.3em] text-primary mb-2">Portfolio</h2>
+            <p class="text-4xl font-display font-bold text-slate-900 dark:text-white">Featured Projects</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="glass-card group rounded-3xl overflow-hidden hover:scale-[1.02] transition-all">
+                <div class="aspect-video bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-6xl text-slate-400 group-hover:text-primary transition-colors">query_stats</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] font-bold text-primary uppercase border border-primary/30 px-2 py-1 rounded">Predictive Analytics</span>
+                    <h3 class="text-xl font-bold mt-4 mb-2">Customer Churn Prediction</h3>
+                    <p class="text-sm text-slate-500 mb-6">A machine learning model to predict user attrition with 92% accuracy using Random Forest and XGBoost.</p>
+                    <a href="#" class="text-primary font-bold text-xs flex items-center gap-1 hover:underline">View Project <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="glass-card group rounded-3xl overflow-hidden hover:scale-[1.02] transition-all">
+                <div class="aspect-video bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-6xl text-slate-400 group-hover:text-primary transition-colors">chat_bubble</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] font-bold text-primary uppercase border border-primary/30 px-2 py-1 rounded">NLP</span>
+                    <h3 class="text-xl font-bold mt-4 mb-2">Sentiment Analysis Engine</h3>
+                    <p class="text-sm text-slate-500 mb-6">Real-time processing of social media feeds to categorize public sentiment using LSTM networks.</p>
+                    <a href="#" class="text-primary font-bold text-xs flex items-center gap-1 hover:underline">View Project <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="glass-card group rounded-3xl overflow-hidden hover:scale-[1.02] transition-all">
+                <div class="aspect-video bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-6xl text-slate-400 group-hover:text-primary transition-colors">view_in_ar</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] font-bold text-primary uppercase border border-primary/30 px-2 py-1 rounded">Computer Vision</span>
+                    <h3 class="text-xl font-bold mt-4 mb-2">Object Detection System</h3>
+                    <p class="text-sm text-slate-500 mb-6">Utilized YOLOv8 for high-speed identification of multiple objects in video streams.</p>
+                    <a href="#" class="text-primary font-bold text-xs flex items-center gap-1 hover:underline">View Project <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+<section id="experience" class="section py-24 px-6 bg-slate-100 dark:bg-slate-950/20 reveal">
+    <div class="max-w-4xl mx-auto">
+        <h3 class="text-3xl font-display font-bold text-slate-900 dark:text-white mb-16 flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary">work</span> Professional Experience
+        </h3>
+        
+        <div class="space-y-12 relative border-l-2 border-slate-300 dark:border-slate-800 ml-4">
+            
+            <!-- Item 1: Paste LinkedIn Role 1 here -->
+            <div class="relative pl-10">
+                <div class="absolute -left-[9px] top-0 size-4 bg-primary rounded-full shadow-[0_0_10px_#0ddff2]"></div>
+                <span class="text-xs font-bold text-primary uppercase tracking-widest">Month Year – Present</span>
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-1">Job Title — Company Name</h4>
+                <p class="text-slate-500 mt-2 leading-relaxed">
+                    • Paste your main achievement from LinkedIn here.<br>
+                    • Mention specific technologies used (e.g., Python, AWS, Scikit-learn).<br>
+                    • Describe the impact you made (e.g., "Improved model accuracy by 15%").
+                </p>
+            </div>
+
+            <!-- Item 2: Paste LinkedIn Role 2 here -->
+            <div class="relative pl-10">
+                <div class="absolute -left-[9px] top-0 size-4 bg-slate-400 dark:bg-slate-700 rounded-full"></div>
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Month Year – Month Year</span>
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-1">Previous Role — Previous Company</h4>
+                <p class="text-slate-500 mt-2 leading-relaxed">
+                    • Describe your responsibilities.<br>
+                    • Highlight a key project or skill learned during this period.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Certification Section (New) -->
+<section id="certifications" class="section py-24 px-6 max-w-6xl mx-auto reveal">
+    <div class="mb-12">
+        <h2 class="text-sm font-black uppercase tracking-[0.3em] text-primary mb-2 text-center md:text-left">Validation</h2>
+        <p class="text-4xl font-display font-bold text-slate-900 dark:text-white text-center md:text-left">Certifications</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Certification Card 1 -->
+        <div class="glass-card group rounded-2xl overflow-hidden hover:border-primary transition-all">
+            <div class="h-40 bg-slate-200 dark:bg-slate-800 flex items-center justify-center relative overflow-hidden">
+                <!-- Replace src with your certificate image -->
+                <img src="https://via.placeholder.com/400x250?text=Certificate+Preview" alt="Cert 1" class="object-cover w-full h-full opacity-60 group-hover:opacity-100 transition-opacity">
+                <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                    <span class="material-symbols-outlined text-white text-4xl">visibility</span>
+                </div>
+            </div>
+            <div class="p-4">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">Machine Learning Specialization</h4>
+                <p class="text-[10px] text-slate-500 uppercase mt-1">Issued by Coursera / Stanford</p>
+            </div>
+        </div>
+
+        <!-- Certification Card 2 -->
+        <div class="glass-card group rounded-2xl overflow-hidden hover:border-primary transition-all">
+            <div class="h-40 bg-slate-200 dark:bg-slate-800 flex items-center justify-center relative overflow-hidden">
+                <img src="https://via.placeholder.com/400x250?text=Certificate+Preview" alt="Cert 2" class="object-cover w-full h-full opacity-60 group-hover:opacity-100 transition-opacity">
+                <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                    <span class="material-symbols-outlined text-white text-4xl">visibility</span>
+                </div>
+            </div>
+            <div class="p-4">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">AWS Certified Machine Learning</h4>
+                <p class="text-[10px] text-slate-500 uppercase mt-1">Issued by Amazon Web Services</p>
+            </div>
+        </div>
+
+        <!-- Certification Card 3 -->
+        <div class="glass-card group rounded-2xl overflow-hidden hover:border-primary transition-all">
+            <div class="h-40 bg-slate-200 dark:bg-slate-800 flex items-center justify-center relative overflow-hidden">
+                <img src="https://via.placeholder.com/400x250?text=Certificate+Preview" alt="Cert 3" class="object-cover w-full h-full opacity-60 group-hover:opacity-100 transition-opacity">
+                <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                    <span class="material-symbols-outlined text-white text-4xl">visibility</span>
+                </div>
+            </div>
+            <div class="p-4">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">Data Science Professional</h4>
+                <p class="text-[10px] text-slate-500 uppercase mt-1">Issued by IBM</p>
+            </div>
+        </div>
+
+        <!-- Certification Card 4 -->
+        <div class="glass-card group rounded-2xl overflow-hidden hover:border-primary transition-all">
+            <div class="h-40 bg-slate-200 dark:bg-slate-800 flex items-center justify-center relative overflow-hidden">
+                <img src="https://via.placeholder.com/400x250?text=Certificate+Preview" alt="Cert 4" class="object-cover w-full h-full opacity-60 group-hover:opacity-100 transition-opacity">
+                <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                    <span class="material-symbols-outlined text-white text-4xl">visibility</span>
+                </div>
+            </div>
+            <div class="p-4">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">Deep Learning Nanodegree</h4>
+                <p class="text-[10px] text-slate-500 uppercase mt-1">Issued by Udacity</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section py-24 px-6 max-w-2xl mx-auto text-center reveal">
+        <h2 class="text-4xl font-display font-bold text-slate-900 dark:text-white mb-4">Let's Connect</h2>
+        <p class="text-slate-500 mb-10">Interested in collaborating on AI projects or data-driven solutions?</p>
+        <div class="flex flex-col gap-4">
+            <a href="mailto:akchinmayaku.kar" class="glass-card p-6 rounded-2xl flex items-center justify-between hover:border-primary transition-all">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary">mail</span>
+                    <span class="font-bold">Email Me</span>
+                </div>
+                <span class="material-symbols-outlined text-slate-400">arrow_forward</span>
+            </a>
+            <div class="flex gap-4">
+                <a href="#" class="glass-card flex-1 p-4 rounded-xl font-bold hover:text-primary transition-colors">LinkedIn</a>
+                <a href="#" class="glass-card flex-1 p-4 rounded-xl font-bold hover:text-primary transition-colors">GitHub</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="py-12 text-center text-[10px] text-slate-500 font-mono tracking-widest uppercase border-t border-slate-200 dark:border-white/5">
+    © 2026 CHINMAYA KUMAR KAR // AI & ML ENGINEER
+</footer>
+
+<script>
+    // 1. Theme Toggle Logic
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    // Check localStorage for theme
+    if (localStorage.theme === 'light') {
+        html.classList.remove('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            localStorage.theme = 'light';
+        } else {
+            html.classList.add('dark');
+            localStorage.theme = 'dark';
+        }
+    });
+
+    // 2. Typewriter Effect
+    const words = ["Machine Learning Projects.", "Data Analytics.", "Business Intelligence.", "Practical AI Solutions."];
+    let wordIdx = 0, charIdx = 0, currentWord = "", isDeleting = false;
+
+    function type() {
+        currentWord = words[wordIdx];
+        const target = document.getElementById("typewriter");
+        
+        if (isDeleting) {
+            target.textContent = currentWord.substring(0, charIdx - 1);
+            charIdx--;
+            if (charIdx == 0) { isDeleting = false; wordIdx = (wordIdx + 1) % words.length; }
+        } else {
+            target.textContent = currentWord.substring(0, charIdx + 1);
+            charIdx++;
+            if (charIdx == currentWord.length) { isDeleting = true; setTimeout(type, 2000); return; }
+        }
+        setTimeout(type, isDeleting ? 50 : 100);
+    }
+
+    // 3. Navigation Indicator & Scroll Reveal
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function onScroll() {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+            }
+        });
+
+        // Scroll Reveal logic
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach(el => {
+            const windowHeight = window.innerHeight;
+            const elementTop = el.getBoundingClientRect().top;
+            if (elementTop < windowHeight - 100) el.classList.add("active");
+        });
+    }
+
+    window.addEventListener('scroll', onScroll);
+    window.onload = () => {
+        type();
+        onScroll();
+    };
+</script>
+
+</body>
+</html>
